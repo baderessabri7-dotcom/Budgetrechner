@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mein Budget</title>
+<style>
+  body { font-family: Tahoma, sans-serif; background: #f0f0f0; padding: 30px 16px; max-width: 400px; margin: auto; color: #222; }
+  h1 { text-align: center; margin-bottom: 6px; font-size: 1.4rem; color: #111; }
+  .subtitle { text-align: center; color: #888; font-size: 0.85rem; margin-bottom: 24px; }
+  label { display: block; margin-bottom: 4px; color: #555; font-size: 0.9rem; }
+  input { width: 100%; padding: 8px 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; margin-bottom: 14px; background: white; color: #111; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 16px 0; }
+  #result { font-size: 1.3rem; font-weight: bold; text-align: center; margin-top: 16px; color: #111; }
+</style>
+</head>
+<body>
+
+<h1>Mein Budget</h1>
+
+<input type="number" id="income" placeholder="0 €" oninput="calc()">
+
+<hr>
+
+<label>Miete</label>
+<input type="number" id="rent" placeholder="0 €" oninput="calc()">
+
+<label>Lebensmittel</label>
+<input type="number" id="food" placeholder="0 €" oninput="calc()">
+
+<label>Transport</label>
+<input type="number" id="transport" placeholder="0 €" oninput="calc()">
+
+<label>Rechnungen</label>
+<input type="number" id="bills" placeholder="0 €" oninput="calc()">
+
+<label>Sonstiges</label>
+<input type="number" id="other" placeholder="0 €" oninput="calc()">
+
+<hr>
+
+<div id="result">Verbleibend: 0 €</div>
+
+<script>
+function calc() {
+  var income = +document.getElementById('income').value || 0;
+  var expenses = ['rent','food','transport','bills','other'].reduce(function(s,id){ return s + (+document.getElementById(id).value || 0); }, 0);
+  var left = income - expenses;
+  var el = document.getElementById('result');
+  el.textContent = 'Verbleibend: ' + left.toLocaleString('de-DE') + ' €';
+  el.style.color = left >= 0 ? '#333' : '#888';
+}
+</script>
+
+</body>
+</html>
